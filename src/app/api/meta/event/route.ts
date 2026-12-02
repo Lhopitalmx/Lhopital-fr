@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 			content_ids: [linea.id],
 			content_name: linea.nombre,
 			content_category: linea.categoria,
-			content_type: "product_group",
+			content_type: linea.tipo === "producto" ? "product" : "product_group",
 		};
 	}
 

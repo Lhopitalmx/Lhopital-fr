@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { PRODUCTOS } from '@/lib/tienda';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.lhopital-fr.mx';
@@ -40,6 +41,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/fr-shop`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    ...PRODUCTOS.map((p) => ({
+      url: `${baseUrl}/fr-shop/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/nosotros`,
       lastModified: new Date(),

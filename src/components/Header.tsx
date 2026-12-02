@@ -92,6 +92,9 @@ function HeaderContent({
 							</div>
 						)}
 					</div>
+					<NavLink href="/fr-shop" className="hover:underline">
+						F&amp;R Shop
+					</NavLink>
 				</nav>
 			</div>
 
@@ -149,6 +152,13 @@ function MobileMenu({
 						className="hover:underline"
 					>
 						Nosotros
+					</NavLink>
+					<NavLink
+						href="/fr-shop"
+						onClick={() => setIsOpen(false)}
+						className="hover:underline"
+					>
+						F&amp;R Shop
 					</NavLink>
 					<NavLink
 						href="/proteccion-personal"
