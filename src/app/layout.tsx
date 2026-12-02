@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Medicion from "@/components/Medicion";
 import CookieBanner from "@/components/CookieBanner";
+import { Analytics } from "@vercel/analytics/next";
 import { LocalBusinessSchema } from "@/components/SEO";
 import { Metadata } from "next";
 
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				{/* Google Analytics, Microsoft Clarity y Meta Pixel: solo con consentimiento */}
 				<Medicion />
 				<CookieBanner />
+				{/* Vercel Web Analytics: sin cookies, no depende del consentimiento */}
+				<Analytics />
 			</body>
 		</html>
 	);
