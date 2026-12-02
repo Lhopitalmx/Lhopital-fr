@@ -79,6 +79,9 @@ export default function PagoBrick({ pedidoId, total, email, publicKey, maxInstal
   const [procesando, setProcesando] = useState(false);
   const [mensaje, setMensaje] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
+  // El Brick no permite un segundo envío después del primero: tras un rechazo
+  // se vuelve a montar (key nueva) para que el cliente capture otra vez la tarjeta.
+  const [montaje, setMontaje] = useState(0);
   const enviandoRef = useRef(false);
 
   const initialization = useMemo(() => ({ amount: total, payer: { email } }), [total, email]);
@@ -123,6 +126,8 @@ export default function PagoBrick({ pedidoId, total, email, publicKey, maxInstal
           router.replace(`/checkout/confirmacion?pedido=${pedidoId}`);
           return; // la pantalla de "procesando" se queda hasta que cambie la página
         }
+        setListo(false);
+        setMontaje((n) => n + 1);
         setMensaje(
           'result' in data && data.result === 'rejected'
             ? data.reason
@@ -131,6 +136,8 @@ export default function PagoBrick({ pedidoId, total, email, publicKey, maxInstal
             : 'No pudimos procesar el pago. Intente de nuevo.'
         );
       } catch {
+        setListo(false);
+        setMontaje((n) => n + 1);
         setMensaje('Sin conexión. Revise su internet e intente de nuevo; no se hizo ningún cargo.');
       }
       setProcesando(false);
@@ -158,6 +165,7 @@ export default function PagoBrick({ pedidoId, total, email, publicKey, maxInstal
 
       <div aria-busy={procesando} className={`font-sans ${procesando ? 'pointer-events-none opacity-40' : ''}`}>
         <CardPayment
+          key={montaje}
           initialization={initialization}
           customization={customization}
           onSubmit={onSubmit}
