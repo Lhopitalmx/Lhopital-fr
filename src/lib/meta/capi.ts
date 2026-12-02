@@ -14,7 +14,7 @@ import { COOKIE_CONSENT, parseConsent } from "@/lib/consent";
 const GRAPH_VERSION = "v26.0";
 const TIMEOUT_MS = 4000;
 
-export type EventoMeta = "PageView" | "ViewContent" | "Lead";
+export type EventoMeta = "PageView" | "ViewContent" | "Lead" | "AddToCart" | "InitiateCheckout" | "Purchase";
 
 /** Lo que se toma de la petición del visitante. */
 export interface ContextoNavegador {

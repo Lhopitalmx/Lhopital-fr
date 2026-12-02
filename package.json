@@ -10,7 +10,9 @@
     "postbuild": "next-sitemap"
   },
   "dependencies": {
+    "@mercadopago/sdk-react": "^1.2.0",
     "@react-email/components": "^1.0.12",
+    "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.6.2",
     "hamburger-react": "^2.5.2",
@@ -20,7 +22,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.60.0",
-    "resend": "^6.37.0"
+    "resend": "^6.37.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

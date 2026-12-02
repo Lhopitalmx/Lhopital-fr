@@ -1,10 +1,11 @@
 /**
  * Catálogo de la tienda en línea de Lhopital FR.
  *
- * Por ahora vive en código: guantes HexArmor EXT Rescue® 4011, 4012 y 4014,
- * lentes Shockwave™ y goggles MX600. Se venden solo con existencias (inventario de Dropbox › HEXARMOR › INVENTARIO.xlsx, 2 dic 2026). Cuando haya carrito
- * y pagos (patrón de lhopital-moto con Mercado Pago) pasarán a la base de
- * datos y se corregirán desde el admin.
+ * Textos, fotos y fichas técnicas viven aquí: guantes HexArmor EXT Rescue®
+ * 4011, 4012 y 4014, lentes Shockwave™ y goggles MX600. Precio y existencias
+ * mandan desde Supabase (esquema `fr`, ver src/lib/inventario.ts); los
+ * valores de aquí son solo respaldo si la base no responde (inventario de
+ * Dropbox › HEXARMOR › INVENTARIO.xlsx, 2 dic 2026). Solo existencias.
  *
  * Fuente de los datos técnicos: fichas oficiales de HexArmor (4012 y 4014 en
  * español, 4011 en inglés) en Dropbox › LHOPITAL-FR › SALES TOOLS.
@@ -23,6 +24,8 @@ export interface Talla {
 	numero?: number;
 	/** Piezas (pares) disponibles. */
 	existencias: number;
+	/** SKU en Supabase (fr.variantes). Sin SKU no se puede agregar al carrito. */
+	sku?: string;
 }
 
 export interface Clasificacion {

@@ -5,6 +5,7 @@ import { generateSEOMetadata } from "@/components/SEO";
 import CompraProducto from "@/components/tienda/CompraProducto";
 import Galeria from "@/components/tienda/Galeria";
 import { PRODUCTOS, advertencia, productoPorSlug, tallasDelModelo } from "@/lib/tienda";
+import { conInventario, leerInventario } from "@/lib/inventario";
 
 type Params = { slug: string };
 
@@ -13,6 +14,8 @@ export function generateStaticParams(): Params[] {
 }
 
 export const dynamicParams = false;
+/** Precio y existencias de Supabase: la página se regenera cada minuto. */
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
 	const p = productoPorSlug((await params).slug);
@@ -26,8 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function PaginaProducto({ params }: { params: Promise<Params> }) {
-	const p = productoPorSlug((await params).slug);
-	if (!p) notFound();
+	const ficha = productoPorSlug((await params).slug);
+	if (!ficha) notFound();
+	const p = conInventario(ficha, await leerInventario());
 
 	return (
 		<>
@@ -57,6 +61,7 @@ export default async function PaginaProducto({ params }: { params: Promise<Param
 							<CompraProducto
 								id={p.id}
 								nombre={`${p.marca} ${p.nombre}`}
+								categoria={p.categoria}
 								precio={p.precio}
 								unidad={p.unidad}
 								tallas={p.tallas}

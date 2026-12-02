@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { generateSEOMetadata } from "@/components/SEO";
-import { ENVIO_MXN, PRODUCTOS, existenciasTotales, formatoMXN } from "@/lib/tienda";
+import { ENVIO_MXN, existenciasTotales, formatoMXN } from "@/lib/tienda";
+import { catalogoConInventario } from "@/lib/inventario";
+
+/** Precio y existencias de Supabase: la página se regenera cada minuto. */
+export const revalidate = 60;
 
 const CATEGORIAS = ["Guantes de rescate", "Lentes de protección", "Goggles de protección"];
 
@@ -15,7 +19,8 @@ export const metadata: Metadata = generateSEOMetadata({
 	canonical: "/fr-shop",
 });
 
-export default function FRShop() {
+export default async function FRShop() {
+	const { productos } = await catalogoConInventario();
 	return (
 		<>
 			{/* Portada */}
@@ -48,9 +53,9 @@ export default function FRShop() {
 			{/* Productos */}
 			<section className="w-full bg-ivory text-ink px-6 py-16 md:py-24">
 				<div className="max-w-6xl mx-auto grid gap-8 md:grid-cols-3">
-					{[...PRODUCTOS].sort((a, b) => CATEGORIAS.indexOf(a.categoria) - CATEGORIAS.indexOf(b.categoria)).map((p) => {
+					{[...productos].sort((a, b) => CATEGORIAS.indexOf(a.categoria) - CATEGORIAS.indexOf(b.categoria)).map((p) => {
 						const hay = existenciasTotales(p) > 0;
-						const estado = p.existenciasPendientes ? "Existencias por confirmar" : p.aviso ? "Últimas piezas" : hay ? "Disponible" : "Agotado";
+						const estado = p.existenciasPendientes ? "Existencias por confirmar" : !hay ? "Agotado" : p.aviso ? "Últimas piezas" : "Disponible";
 						return (
 							<Link
 								key={p.slug}

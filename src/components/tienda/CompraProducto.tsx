@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Modal from "@/components/Modal";
 import GuiaTallas from "@/components/tienda/GuiaTallas";
 import { ENVIO_MXN, formatoMXN, type Talla } from "@/lib/tienda";
+import { useCart } from "@/lib/cart-context";
+import { enviarEventoTienda } from "@/lib/meta/pixel";
+import { gaEvento } from "@/lib/analytics/ga";
 
 interface Props {
 	id: string;
 	nombre: string;
+	categoria: string;
 	precio: number | null;
 	unidad: string;
 	tallas: Talla[];
@@ -19,11 +24,13 @@ interface Props {
 }
 
 /**
- * Selector de talla y cantidad. La compra en línea (carrito y Mercado Pago)
- * llega en la siguiente fase; por ahora el botón principal queda desactivado
- * y la compra se solicita con un especialista.
+ * Selector de talla y cantidad + "Agregar al carrito". Una talla sin SKU
+ * (la base no respondió) no se puede comprar en línea: queda la opción de
+ * solicitarla con un especialista.
  */
-export default function CompraProducto({ precio, unidad, tallas, pendientes, guiaTallas }: Props) {
+export default function CompraProducto({ id, nombre, categoria, precio, unidad, tallas, pendientes, guiaTallas }: Props) {
+	const { addItem, items } = useCart();
+	const [agregado, setAgregado] = useState(false);
 	const primeraDisponible = tallas.find((t) => pendientes || t.existencias > 0)?.letra ?? null;
 	const [talla, setTalla] = useState<string | null>(primeraDisponible);
 	const [cantidad, setCantidad] = useState(1);
@@ -33,6 +40,47 @@ export default function CompraProducto({ precio, unidad, tallas, pendientes, gui
 	const elegida = tallas.find((t) => t.letra === talla) ?? null;
 	const max = pendientes ? 10 : (elegida?.existencias ?? 0);
 	const agotado = !primeraDisponible;
+	const enCarrito = elegida?.sku ? (items.find((i) => i.sku === elegida.sku)?.qty ?? 0) : 0;
+	const restante = Math.max(0, max - enCarrito);
+	const comprable = !pendientes && precio !== null && Boolean(elegida?.sku) && restante > 0;
+
+	const agregar = () => {
+		if (!elegida?.sku || precio === null) return;
+		const qty = Math.min(cantidad, restante);
+		if (qty <= 0) return;
+		addItem(elegida.sku, qty, elegida.existencias);
+		setAgregado(true);
+		setCantidad(1);
+		const valor = precio * qty;
+		enviarEventoTienda(
+			"AddToCart",
+			{
+				content_ids: [id],
+				contents: [{ id, quantity: qty, item_price: precio }],
+				content_name: nombre,
+				content_category: categoria,
+				content_type: "product",
+				currency: "MXN",
+				value: valor,
+			},
+			[{ sku: elegida.sku, qty }]
+		);
+		gaEvento("add_to_cart", {
+			currency: "MXN",
+			value: valor,
+			items: [
+				{
+					item_id: id,
+					item_name: nombre,
+					item_brand: "HexArmor",
+					item_category: categoria,
+					item_variant: elegida.letra,
+					price: precio,
+					quantity: qty,
+				},
+			],
+		});
+	};
 
 	return (
 		<div className="mt-8">
@@ -66,6 +114,7 @@ export default function CompraProducto({ precio, unidad, tallas, pendientes, gui
 								onClick={() => {
 									setTalla(t.letra);
 									setCantidad(1);
+									setAgregado(false);
 								}}
 								aria-pressed={activa}
 								className={`min-w-[4.5rem] px-3 py-2 border text-center leading-tight ${
@@ -112,8 +161,8 @@ export default function CompraProducto({ precio, unidad, tallas, pendientes, gui
 						<button
 							type="button"
 							className="px-4 py-2 disabled:opacity-30"
-							onClick={() => setCantidad((c) => Math.min(max, c + 1))}
-							disabled={cantidad >= max}
+							onClick={() => setCantidad((c) => Math.min(Math.max(1, restante), c + 1))}
+							disabled={cantidad >= restante}
 							aria-label="Más"
 						>
 							+
@@ -124,21 +173,30 @@ export default function CompraProducto({ precio, unidad, tallas, pendientes, gui
 
 			<button
 				type="button"
-				disabled
-				className="mt-8 w-full bg-ink/20 text-ink/50 py-4 text-sm tracking-[0.2em] uppercase cursor-not-allowed"
+				onClick={agregar}
+				disabled={!comprable}
+				className="mt-8 w-full bg-fr-red text-white py-4 text-sm tracking-[0.2em] uppercase hover:bg-ink transition-colors disabled:bg-ink/20 disabled:text-ink/50 disabled:cursor-not-allowed"
 			>
-				Agregar al carrito · Próximamente
+				{agotado ? "Agotado" : enCarrito > 0 && restante === 0 ? "Ya tiene todas en su carrito" : "Agregar al carrito"}
 			</button>
+			{agregado && (
+				<p role="status" className="mt-3 text-sm">
+					Agregado a su carrito.{" "}
+					<Link href="/carrito" className="font-bold underline underline-offset-4 hover:text-fr-red">
+						Ver carrito
+					</Link>
+				</p>
+			)}
 			<button
 				type="button"
 				onClick={() => setContacto(true)}
-				className="mt-3 w-full border-2 border-fr-red text-fr-red py-4 text-sm tracking-[0.2em] uppercase hover:bg-fr-red hover:text-white transition-colors"
+				className="mt-3 w-full border-2 border-ink/30 text-ink py-4 text-sm tracking-[0.2em] uppercase hover:border-ink transition-colors"
 			>
 				Solicitar con un especialista
 			</button>
 			<p className="mt-3 text-sm text-ink/60">
-				La compra en línea con Mercado Pago se habilita en los próximos días. Mientras tanto, un especialista le
-				confirma existencias y forma de pago.
+				Pago seguro con tarjeta de crédito o débito a través de Mercado Pago. Para compras por volumen o
+				factura a nombre de una institución, un especialista le atiende.
 			</p>
 
 			{guiaTallas && (
