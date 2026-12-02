@@ -2,7 +2,7 @@
  * Catálogo de la tienda en línea de Lhopital FR.
  *
  * Por ahora vive en código: guantes HexArmor EXT Rescue® 4011, 4012 y 4014,
- * lentes Shockwave™ y goggles MX600. Se venden solo con existencias. Las existencias son preliminares; cuando haya carrito
+ * lentes Shockwave™ y goggles MX600. Se venden solo con existencias (inventario de Dropbox › HEXARMOR › INVENTARIO.xlsx, 2 dic 2026). Cuando haya carrito
  * y pagos (patrón de lhopital-moto con Mercado Pago) pasarán a la base de
  * datos y se corregirán desde el admin.
  *
@@ -117,7 +117,7 @@ export const PRODUCTOS: Producto[] = [
 		precio: 1600,
 		unidad: "par",
 		// Descontinuado: no se vuelve a surtir; solo quedan estas piezas en L.
-		tallas: [{ letra: "L", numero: 9, existencias: 5 }],
+		tallas: [{ letra: "L", numero: 9, existencias: 4 }],
 	},
 	{
 		slug: "hexarmor-ext-rescue-4012",
@@ -165,10 +165,10 @@ export const PRODUCTOS: Producto[] = [
 		precio: 1450,
 		unidad: "par",
 		tallas: [
-			{ letra: "XS", numero: 6, existencias: 1 },
-			{ letra: "S", numero: 7, existencias: 1 },
-			{ letra: "M", numero: 8, existencias: 1 },
-			{ letra: "L", numero: 9, existencias: 1 },
+			{ letra: "XS", numero: 6, existencias: 12 },
+			{ letra: "S", numero: 7, existencias: 10 },
+			{ letra: "M", numero: 8, existencias: 22 },
+			{ letra: "L", numero: 9, existencias: 12 },
 			{ letra: "XL", numero: 10, existencias: 0 },
 			{ letra: "XXL", numero: 11, existencias: 0 },
 		],
@@ -220,7 +220,7 @@ export const PRODUCTOS: Producto[] = [
 		tallas: [
 			{ letra: "S", numero: 7, existencias: 0 },
 			{ letra: "M", numero: 8, existencias: 0 },
-			{ letra: "L", numero: 9, existencias: 5 },
+			{ letra: "L", numero: 9, existencias: 13 },
 			{ letra: "XL", numero: 10, existencias: 0 },
 			{ letra: "XXL", numero: 11, existencias: 0 },
 			{ letra: "XXXL", numero: 12, existencias: 0 },
@@ -266,8 +266,7 @@ export const PRODUCTOS: Producto[] = [
 		],
 		precio: 1160,
 		unidad: "pieza",
-		existenciasPendientes: true,
-		tallas: [{ letra: "Unitalla", existencias: 0 }],
+		tallas: [{ letra: "Unitalla", existencias: 2 }],
 	},
 	{
 		slug: "hexarmor-firearmor-mx600",
@@ -316,8 +315,7 @@ export const PRODUCTOS: Producto[] = [
 		],
 		precio: 990,
 		unidad: "pieza",
-		existenciasPendientes: true,
-		tallas: [{ letra: "Unitalla", existencias: 0 }],
+		tallas: [{ letra: "Unitalla", existencias: 10 }],
 	},
 ];
 
