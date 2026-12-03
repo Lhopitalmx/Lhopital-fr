@@ -58,7 +58,7 @@ export default async function ProductosPage() {
 								<div>
 									<h2 className="text-lg font-bold">{p.nombre}</h2>
 									<p className="text-xs text-ink/50">
-										Modelo {p.modelo} · {total} {p.unidad === "par" ? "pares" : "piezas"} en total ·{" "}
+										Modelo {p.modelo} · {total} {p.unidad === "par" ? (total === 1 ? "par" : "pares") : total === 1 ? "pieza" : "piezas"} en total ·{" "}
 										<Link href={`/fr-shop/${p.slug}`} target="_blank" className="underline">
 											ver en la tienda
 										</Link>
