@@ -66,16 +66,26 @@ export async function leerInventario(): Promise<Map<string, ProductoInventario> 
 export function conInventario(p: Producto, inv: Map<string, ProductoInventario> | null): Producto {
 	const fila = inv?.get(p.slug);
 	if (!fila) return { ...p, tallas: p.tallas.map((t) => ({ ...t, sku: undefined })) };
-	const tallas: Talla[] = p.tallas.map((t) => {
+	// Las tallas ocultas en el admin no llegan de la base: se quitan de la ficha.
+	const tallas: Talla[] = p.tallas.flatMap((t) => {
 		const v = fila.variantes.find((x) => x.talla === t.letra);
-		return { ...t, sku: v?.sku, existencias: v?.existencias ?? 0 };
+		return v ? [{ ...t, sku: v.sku, existencias: v.existencias }] : [];
 	});
 	return { ...p, precio: fila.precio, tallas };
+}
+
+/**
+ * ¿Se muestra el producto? Con la base en línea, solo los que ella devuelve
+ * (RLS oculta los marcados como no visibles en el admin). Sin base, todos.
+ */
+export function productoVisible(slug: string, inv: Map<string, ProductoInventario> | null): boolean {
+	if (!inv) return true;
+	return inv.get(slug)?.visible === true;
 }
 
 /** Catálogo visible con inventario aplicado. */
 export async function catalogoConInventario(): Promise<{ productos: Producto[]; enLinea: boolean }> {
 	const inv = await leerInventario();
-	const productos = PRODUCTOS.filter((p) => inv?.get(p.slug)?.visible !== false).map((p) => conInventario(p, inv));
+	const productos = PRODUCTOS.filter((p) => productoVisible(p.slug, inv)).map((p) => conInventario(p, inv));
 	return { productos, enLinea: inv !== null };
 }

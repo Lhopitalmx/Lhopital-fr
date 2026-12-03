@@ -5,7 +5,7 @@ import { generateSEOMetadata } from "@/components/SEO";
 import CompraProducto from "@/components/tienda/CompraProducto";
 import Galeria from "@/components/tienda/Galeria";
 import { PRODUCTOS, advertencia, productoPorSlug, tallasDelModelo } from "@/lib/tienda";
-import { conInventario, leerInventario } from "@/lib/inventario";
+import { conInventario, leerInventario, productoVisible } from "@/lib/inventario";
 
 type Params = { slug: string };
 
@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function PaginaProducto({ params }: { params: Promise<Params> }) {
 	const ficha = productoPorSlug((await params).slug);
 	if (!ficha) notFound();
-	const p = conInventario(ficha, await leerInventario());
+	const inv = await leerInventario();
+	if (!productoVisible(ficha.slug, inv)) notFound();
+	const p = conInventario(ficha, inv);
 
 	return (
 		<>

@@ -3,7 +3,7 @@
  * Un solo template con variantes para no duplicar el resumen del pedido.
  */
 
-import { Body, Container, Head, Heading, Hr, Html, Preview, Section, Text } from "@react-email/components";
+import { Body, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
 import type { Pedido } from "@/lib/pagos/pedidos";
 import { lineasDireccion } from "@/lib/pagos/pedidos";
 import { REGIMENES_FISCALES, USOS_CFDI } from "@/lib/checkout-schema";
@@ -23,11 +23,17 @@ const s = {
 	h2: { fontSize: "16px", margin: "24px 0 8px", color: TINTA },
 };
 
-export type VariantePedidoEmail = "cliente_pagado" | "cliente_apartado" | "interno_pagado" | "interno_apartado";
+export type VariantePedidoEmail =
+	| "cliente_pagado"
+	| "cliente_apartado"
+	| "cliente_enviado"
+	| "interno_pagado"
+	| "interno_apartado";
 
 export function PedidoEmail({ pedido, variante }: { pedido: Pedido; variante: VariantePedidoEmail }) {
 	const interno = variante.startsWith("interno");
 	const apartado = variante.endsWith("apartado");
+	const enviado = variante === "cliente_enviado";
 	const nombre = pedido.nombre.split(" ")[0];
 	const direccion = lineasDireccion(pedido.direccion);
 	const regimen = REGIMENES_FISCALES.find(([c]) => c === pedido.factura.regimen);
@@ -37,9 +43,11 @@ export function PedidoEmail({ pedido, variante }: { pedido: Pedido; variante: Va
 		? apartado
 			? `Pedido apartado SIN PAGO ${pedido.numero}`
 			: `Nuevo pedido pagado ${pedido.numero}`
-		: apartado
-			? `Recibimos su pedido, ${nombre}`
-			: `Gracias, ${nombre}. Su pedido está confirmado.`;
+		: enviado
+			? `Su pedido va en camino, ${nombre}`
+			: apartado
+				? `Recibimos su pedido, ${nombre}`
+				: `Gracias, ${nombre}. Su pedido está confirmado.`;
 
 	return (
 		<Html lang="es">
@@ -56,7 +64,21 @@ export function PedidoEmail({ pedido, variante }: { pedido: Pedido; variante: Va
 							existencias y la forma de pago. No se ha hecho ningún cargo.
 						</Text>
 					)}
-					{!interno && !apartado && (
+					{enviado && (
+						<Section>
+							<Text style={s.p}>Su pedido salió de nuestro almacén. Estos son los datos para rastrearlo:</Text>
+							<Text style={s.fila}>Paquetería: {pedido.paqueteria}</Text>
+							<Text style={s.fila}>Número de guía: {pedido.numeroGuia}</Text>
+							{pedido.urlRastreo && (
+								<Text style={s.fila}>
+									<Link href={pedido.urlRastreo} style={{ color: ROJO }}>
+										Rastrear envío
+									</Link>
+								</Text>
+							)}
+						</Section>
+					)}
+					{!interno && !apartado && !enviado && (
 						<Text style={s.p}>
 							Recibimos su pago. Le enviaremos el número de guía por correo cuando su pedido salga.
 						</Text>
@@ -106,7 +128,7 @@ export function PedidoEmail({ pedido, variante }: { pedido: Pedido; variante: Va
 							<Text style={s.fila}>Uso de CFDI: {uso ? `${uso[0]} ${uso[1]}` : pedido.factura.usoCfdi}</Text>
 							<Text style={s.fila}>C.P. fiscal: {pedido.factura.cp}</Text>
 							{pedido.factura.email && <Text style={s.fila}>Enviar a: {pedido.factura.email}</Text>}
-							{!interno && (
+							{!interno && !enviado && (
 								<Text style={s.pequeno}>Le enviaremos su factura por correo.</Text>
 							)}
 						</Section>

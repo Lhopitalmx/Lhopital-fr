@@ -79,15 +79,39 @@ export async function correosPedidoPagado(pedidoId: string): Promise<void> {
 	const ok =
 		pedido &&
 		(await enviar([pedido.email], `Su pedido Lhopital FR ${pedido.numero} está confirmado`, <PedidoEmail pedido={pedido} variante="cliente_pagado" />));
-	if (!ok) {
+	if (!pedido) {
 		await supabase.from("pedidos").update({ correo_confirmacion_at: null }).eq("id", pedidoId);
 		return;
 	}
+	// El aviso interno sale aunque falle el del cliente: el equipo debe enterarse
+	// de cada venta. La confirmación al cliente se puede reenviar desde el admin.
+	if (!ok) await supabase.from("pedidos").update({ correo_confirmacion_at: null }).eq("id", pedidoId);
 	await enviar(
 		internos(),
-		`F&R Shop · Nuevo pedido ${pedido.numero} · ${pedido.total.toLocaleString("es-MX", { style: "currency", currency: "MXN" })}${pedido.requiereFactura ? " · FACTURA" : ""}`,
+		`F&R Shop · Nuevo pedido ${pedido.numero} · ${pedido.total.toLocaleString("es-MX", { style: "currency", currency: "MXN" })}${pedido.requiereFactura ? " · FACTURA" : ""}${ok ? "" : " · NO SE PUDO CONFIRMAR AL CLIENTE"}`,
 		<PedidoEmail pedido={pedido} variante="interno_pagado" />
 	);
+}
+
+/** Admin: reenvía la confirmación de pago al cliente (sin aviso interno). */
+export async function reenviarConfirmacionCliente(pedidoId: string): Promise<boolean> {
+	const supabase = supabaseAdmin();
+	const pedido = await leerPedido(supabase, pedidoId);
+	if (!pedido) return false;
+	const ok = await enviar(
+		[pedido.email],
+		`Su pedido Lhopital FR ${pedido.numero} está confirmado`,
+		<PedidoEmail pedido={pedido} variante="cliente_pagado" />
+	);
+	if (ok) await supabase.from("pedidos").update({ correo_confirmacion_at: new Date().toISOString() }).eq("id", pedidoId);
+	return ok;
+}
+
+/** Admin: aviso de envío con paquetería y guía. */
+export async function correoPedidoEnviado(pedidoId: string): Promise<boolean> {
+	const pedido = await leerPedido(supabaseAdmin(), pedidoId);
+	if (!pedido) return false;
+	return enviar([pedido.email], `Su pedido Lhopital FR ${pedido.numero} va en camino`, <PedidoEmail pedido={pedido} variante="cliente_enviado" />);
 }
 
 /** Pedido creado con el cobro en línea en pausa: acuse al cliente y aviso al equipo. */
