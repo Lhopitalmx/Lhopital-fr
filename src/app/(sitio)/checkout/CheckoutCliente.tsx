@@ -69,7 +69,7 @@ function armar(c: Campos, requiereFactura: boolean, acepto: boolean, items: { sk
 }
 
 /** Ruta de zod (direccion.cp, factura.rfc) → nombre del campo del formulario. */
-function campoDeRuta(ruta: (string | number)[]): string {
+function campoDeRuta(ruta: PropertyKey[]): string {
 	const [a, b] = ruta.map(String);
 	if (a === "direccion") return b;
 	if (a === "factura") return ({ cp: "cpFiscal", email: "emailFactura" } as Record<string, string>)[b] ?? b;
