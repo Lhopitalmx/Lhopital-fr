@@ -39,10 +39,18 @@ export default async function FRShop() {
 					<h1 className="mt-3 text-4xl md:text-6xl font-bold max-w-2xl leading-tight">
 						Equipo HexArmor® para rescate y protección
 					</h1>
-					<p className="mt-6 text-lg md:text-xl font-light max-w-xl text-bone/90">
-						Guantes EXT Rescue® para extracción vehicular, con corte ANSI A8 y protección de impacto, y
-						protección ocular certificada para trabajo en exteriores e incendio forestal. Somos
-						distribuidores autorizados de HexArmor en México.
+					<ul className="mt-6 space-y-2 text-lg md:text-xl font-light max-w-xl text-bone/90">
+						<li className="flex gap-3">
+							<span aria-hidden className="mt-[0.6em] h-2 w-2 shrink-0 bg-fr-red" />
+							<span>Guantes EXT Rescue® para extracción vehicular, con corte ANSI A8 y protección de impacto</span>
+						</li>
+						<li className="flex gap-3">
+							<span aria-hidden className="mt-[0.6em] h-2 w-2 shrink-0 bg-fr-red" />
+							<span>Protección ocular certificada para trabajo en exteriores e incendio forestal</span>
+						</li>
+					</ul>
+					<p className="mt-5 text-base md:text-lg font-light max-w-xl text-bone/75">
+						Somos distribuidores autorizados de HexArmor en México.
 					</p>
 					<p className="mt-6 inline-block border border-bone/40 px-4 py-2 text-sm tracking-wide">
 						Envío de {formatoMXN(ENVIO_MXN)} a cualquier parte de la República
