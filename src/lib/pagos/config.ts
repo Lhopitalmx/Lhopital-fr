@@ -36,5 +36,5 @@ export function pedidoDeReferencia(ref: string | null | undefined): string | nul
 	return ref?.startsWith(PREFIJO_REFERENCIA) ? ref.slice(PREFIJO_REFERENCIA.length) : null;
 }
 
-/** Versión de los Términos aceptados en el checkout (actualizar al publicar los del abogado). */
-export const VERSION_TERMINOS = "2026-12-02";
+/** Versión de los Términos aceptados en el checkout (fecha de "Última actualización" de los Términos). */
+export const VERSION_TERMINOS = "2026-12-03";

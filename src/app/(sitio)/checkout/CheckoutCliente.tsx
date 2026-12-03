@@ -318,6 +318,17 @@ export default function CheckoutCliente() {
 					</span>
 				</label>
 				{errores.acepto && <p className="mt-1 text-sm text-fr-red">{errores.acepto}</p>}
+				<p className="mt-3 text-xs text-ink/60">
+					Los Términos incluyen la{" "}
+					<Link href="/politica-de-envios" target="_blank" className="underline underline-offset-4">
+						Política de envíos
+					</Link>{" "}
+					y la{" "}
+					<Link href="/politica-de-devoluciones-y-garantia" target="_blank" className="underline underline-offset-4">
+						Política de devoluciones, cambios y garantía
+					</Link>
+					.
+				</p>
 
 				<button
 					type="submit"
