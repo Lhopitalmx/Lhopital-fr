@@ -12,6 +12,7 @@
  */
 
 import { NextResponse, after } from "next/server";
+import { z } from "zod";
 import { CheckoutSchema } from "@/lib/checkout-schema";
 import { supabaseAdmin, supabaseConfigurado } from "@/lib/supabase/clientes";
 import { resolverSkus, type LineaResuelta } from "@/lib/carrito-server";
@@ -29,7 +30,7 @@ function json(body: unknown, status = 200) {
 export async function POST(req: Request) {
 	const parsed = CheckoutSchema.safeParse(await req.json().catch(() => null));
 	if (!parsed.success) {
-		return json({ error: "Revise los datos del formulario.", campos: parsed.error.flatten().fieldErrors }, 400);
+		return json({ error: "Revise los datos del formulario.", campos: z.flattenError(parsed.error).fieldErrors }, 400);
 	}
 	if (!supabaseConfigurado() || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
 		return json({ error: "La tienda no está disponible en este momento." }, 503);

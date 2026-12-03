@@ -57,7 +57,7 @@ export const DireccionSchema = z.object({
 	cp: z.string().trim().regex(/^\d{5}$/, "El código postal tiene 5 dígitos"),
 	alcaldia: texto(2, 120, "Escriba la alcaldía o municipio"),
 	ciudad: texto(2, 120, "Escriba la ciudad"),
-	estado: z.enum(ESTADOS_MX, { errorMap: () => ({ message: "Elija un estado" }) }),
+	estado: z.enum(ESTADOS_MX, { error: "Elija un estado" }),
 	referencias: z.string().trim().max(300, "Máximo 300 caracteres").optional().default(""),
 });
 
@@ -68,8 +68,8 @@ export const FacturaSchema = z.object({
 		.toUpperCase()
 		.regex(/^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/, "Revise el RFC (12 caracteres para persona moral, 13 para física)"),
 	razonSocial: texto(2, 250, "Escriba el nombre o razón social tal como aparece en la Constancia de Situación Fiscal"),
-	regimen: z.enum(codigos(REGIMENES_FISCALES), { errorMap: () => ({ message: "Elija el régimen fiscal" }) }),
-	usoCfdi: z.enum(codigos(USOS_CFDI), { errorMap: () => ({ message: "Elija el uso del CFDI" }) }),
+	regimen: z.enum(codigos(REGIMENES_FISCALES), { error: "Elija el régimen fiscal" }),
+	usoCfdi: z.enum(codigos(USOS_CFDI), { error: "Elija el uso del CFDI" }),
 	cp: z.string().trim().regex(/^\d{5}$/, "El código postal fiscal tiene 5 dígitos"),
 	email: z.string().trim().toLowerCase().email("Revise el correo").max(160).optional().or(z.literal("")),
 });
@@ -90,7 +90,7 @@ export const CheckoutSchema = z
 		factura: FacturaSchema.optional(),
 		notas: z.string().trim().max(500, "Máximo 500 caracteres").optional().default(""),
 		acepto: z.literal(true, {
-			errorMap: () => ({ message: "Debe aceptar los Términos y Condiciones y el Aviso de privacidad" }),
+			error: "Debe aceptar los Términos y Condiciones y el Aviso de privacidad",
 		}),
 		items: z
 			.array(z.object({ sku: z.string().min(1).max(80), qty: z.number().int().min(1).max(99) }))
@@ -99,7 +99,7 @@ export const CheckoutSchema = z
 	})
 	.superRefine((v, ctx) => {
 		if (v.requiereFactura && !v.factura) {
-			ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["factura"], message: "Faltan los datos de facturación" });
+			ctx.addIssue({ code: "custom", path: ["factura"], message: "Faltan los datos de facturación" });
 		}
 	});
 
