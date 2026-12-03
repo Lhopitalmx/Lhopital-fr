@@ -89,7 +89,7 @@ export function datosViewContent(linea: Linea) {
 		content_ids: [linea.id],
 		content_name: linea.nombre,
 		content_category: linea.categoria,
-		content_type: "product_group",
+		content_type: linea.tipo === "producto" ? "product" : "product_group",
 	};
 }
 
@@ -111,6 +111,36 @@ export function enviarEvento(eventName: "PageView" | "ViewContent", linea?: Line
 				event_name: eventName,
 				event_id: eventId,
 				event_source_url: window.location.href,
+			}),
+		}).catch(() => {});
+	} catch {
+		// sin servidor: el Pixel igual registra el evento
+	}
+}
+
+/**
+ * AddToCart / InitiateCheckout del F&R Shop: Pixel con los datos que ya
+ * muestra la página y copia por CAPI, donde el servidor vuelve a leer
+ * precio y nombre por SKU (no confía en los del navegador).
+ */
+export function enviarEventoTienda(
+	eventName: "AddToCart" | "InitiateCheckout",
+	datosPixel: Record<string, unknown>,
+	items: { sku: string; qty: number }[]
+) {
+	if (!permitido() || items.length === 0) return;
+	const eventId = nuevoEventId();
+	track(eventName, datosPixel, eventId);
+	try {
+		void fetch("/api/meta/event", {
+			method: "POST",
+			keepalive: true,
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				event_name: eventName,
+				event_id: eventId,
+				event_source_url: window.location.href,
+				items: items.slice(0, 50),
 			}),
 		}).catch(() => {});
 	} catch {

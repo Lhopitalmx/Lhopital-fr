@@ -9,6 +9,7 @@ import CTAButton from "./CTAButton";
 import Modal from "./Modal";
 import ContactForm from "./ContactForm";
 import NavLink from "./NavLink";
+import IconoCarrito from "./tienda/IconoCarrito";
 import { cld, CLD } from "@/lib/cloudinary";
 
 function MobileContactBar({ onClick }: { onClick: () => void }) {
@@ -92,11 +93,15 @@ function HeaderContent({
 							</div>
 						)}
 					</div>
+					<NavLink href="/fr-shop" className="hover:underline">
+						F&amp;R Shop
+					</NavLink>
 				</nav>
 			</div>
 
 			{/* CTA Button */}
-			<div className="hidden md:flex z-10">
+			<div className="hidden md:flex items-center gap-3 z-10">
+				<IconoCarrito />
 				<CTAButton onClick={onClick} variant="outline">
 					CONTÁCTANOS
 				</CTAButton>
@@ -104,6 +109,7 @@ function HeaderContent({
 
 			{/* Mobile Hamburger */}
 			<div className="md:hidden flex items-center gap-2 p-2 rounded z-10">
+				<IconoCarrito onClick={() => setIsOpen(false)} />
 				<Hamburger
 					toggled={isOpen}
 					onToggle={setIsOpen}
@@ -149,6 +155,13 @@ function MobileMenu({
 						className="hover:underline"
 					>
 						Nosotros
+					</NavLink>
+					<NavLink
+						href="/fr-shop"
+						onClick={() => setIsOpen(false)}
+						className="hover:underline"
+					>
+						F&amp;R Shop
 					</NavLink>
 					<NavLink
 						href="/proteccion-personal"
