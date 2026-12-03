@@ -136,6 +136,18 @@ const Footer = () => {
 						>
 							Términos y condiciones
 						</Link>
+						<Link
+							href="/politica-de-envios"
+							className="hover:text-white hover:underline"
+						>
+							Envíos
+						</Link>
+						<Link
+							href="/politica-de-devoluciones-y-garantia"
+							className="hover:text-white hover:underline"
+						>
+							Devoluciones y garantía
+						</Link>
 						<button
 							type="button"
 							onClick={() => window.dispatchEvent(new Event(EVENTO_ABRIR_BANNER))}

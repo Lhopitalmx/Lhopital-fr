@@ -1,11 +1,5 @@
 import "../styles/globals.css";
 import { ReactNode } from "react";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import Medicion from "@/components/Medicion";
-import CookieBanner from "@/components/CookieBanner";
-import { Analytics } from "@vercel/analytics/next";
-import { LocalBusinessSchema } from "@/components/SEO";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -44,17 +38,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html lang="es" suppressHydrationWarning>
-			<body className="flex flex-col bg-white font-[almaq] text-white">
-				<LocalBusinessSchema />
-				<Header />
-				<main className="min-h-screen flex-1">{children}</main>
-				<Footer />
-				{/* Google Analytics, Microsoft Clarity y Meta Pixel: solo con consentimiento */}
-				<Medicion />
-				<CookieBanner />
-				{/* Vercel Web Analytics: sin cookies, no depende del consentimiento */}
-				<Analytics />
-			</body>
+			<body className="flex flex-col bg-white font-[almaq] text-white">{children}</body>
 		</html>
 	);
 }

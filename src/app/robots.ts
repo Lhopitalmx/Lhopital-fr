@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/_next/', '/admin/'],
+      disallow: ['/api/', '/_next/', '/admin/', '/carrito', '/checkout'],
     },
     sitemap: 'https://www.lhopital-fr.mx/sitemap.xml',
   };

@@ -1,0 +1,691 @@
+{
+ "titulo": "Aviso de privacidad",
+ "fecha": "3 de diciembre de 2026",
+ "bloques": [
+  {
+   "t": "h2",
+   "x": "Responsable"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "LHOPITAL, S.A. de C.V. (“Lhopital”), a través de su división Lhopital FR, con domicilio en Andador 5, 5C-31, Col. Alianza Popular Revolucionaria, Alcaldía Coyoacán, C.P. 04800, Ciudad de México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, publicada en el Diario Oficial de la Federación el 20 de marzo de 2025 (la “Ley”). Este aviso aplica al sitio www.lhopital-fr.mx, incluida su tienda en línea F&R Shop."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Datos que recabamos"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Recabamos únicamente los datos necesarios para atender tu solicitud o tu compra, cuando nos los proporcionas a través del sitio (formulario de contacto o F&R Shop), por correo electrónico o por teléfono:"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Identificación y contacto:"
+    ],
+    [
+     false,
+     " nombre completo, correo electrónico y teléfono."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Datos laborales, en solicitudes de información o cotización:"
+    ],
+    [
+     false,
+     " institución, dependencia o empresa en la que trabajas, cargo, y ciudad o estado."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Solicitud:"
+    ],
+    [
+     false,
+     " productos, marcas o servicios de tu interés y los detalles de tu requerimiento."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Compras, en F&R Shop o por cotización:"
+    ],
+    [
+     false,
+     " domicilio de entrega, nombre de quien recibe, notas que agregues al pedido, productos y tallas adquiridos, número de pedido e historial de compras."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Facturación, solo si la solicitas:"
+    ],
+    [
+     false,
+     " RFC, nombre o razón social, régimen fiscal, uso del CFDI y código postal fiscal; en compras por cotización, también tu Constancia de Situación Fiscal."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Pago:"
+    ],
+    [
+     false,
+     " de tu tarjeta solo conservamos los últimos 4 dígitos y los identificadores de la operación que nos envía Mercado Pago, como el número y el estatus del pago."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Navegación:"
+    ],
+    [
+     false,
+     " los datos que recaban las cookies y herramientas descritas más abajo, solo si las aceptas."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "No recabamos datos personales sensibles."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     true,
+     "Datos de tarjeta."
+    ],
+    [
+     false,
+     " Los pagos se procesan a través de Mercado Pago. Los datos de tu tarjeta se capturan directamente en su formulario seguro; Lhopital no recibe ni almacena el número completo de tu tarjeta ni su código de seguridad."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Finalidades"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     true,
+     "Finalidades primarias"
+    ],
+    [
+     false,
+     " (necesarias para la relación contigo):"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     false,
+     "Atender tus solicitudes de información, cotización o demostración de productos, y darles seguimiento comercial."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     false,
+     "Formalizar, cobrar, entregar y facturar tus compras, ya sea en F&R Shop o por cotización."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     false,
+     "Brindarte soporte técnico y atender cancelaciones, devoluciones, cambios y garantías."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     false,
+     "Prevenir y detectar fraudes y operaciones no autorizadas en la tienda."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     false,
+     "Cumplir obligaciones legales, fiscales y requerimientos de autoridad."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     true,
+     "Finalidades secundarias"
+    ],
+    [
+     false,
+     " (no son necesarias para atender tu solicitud ni tu compra):"
+    ]
+   ]
+  },
+  {
+   "t": "ol",
+   "r": [
+    [
+     false,
+     "Enviarte información sobre nuevos productos, capacitaciones, demostraciones y eventos."
+    ]
+   ]
+  },
+  {
+   "t": "ol",
+   "r": [
+    [
+     false,
+     "Realizar encuestas de satisfacción y estudios estadísticos internos."
+    ]
+   ]
+  },
+  {
+   "t": "ol",
+   "r": [
+    [
+     false,
+     "Medir el uso del sitio para mejorarlo (analítica)."
+    ]
+   ]
+  },
+  {
+   "t": "ol",
+   "r": [
+    [
+     false,
+     "Mostrarte publicidad de Lhopital FR en otras plataformas y medir sus resultados."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Si no deseas que usemos tus datos para las finalidades 1 y 2, escríbenos a contacto@lhopital.mx con el asunto “No deseo publicidad”, o usa el enlace para darte de baja que incluye cada correo informativo. Las finalidades 3 y 4 solo se realizan si las aceptas en el aviso de cookies del sitio, y puedes cambiar tu elección en cualquier momento desde el enlace “Cookies” del pie de página. Tu negativa no afecta la atención de tus solicitudes ni tus compras."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Con quién compartimos tus datos"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "No vendemos tus datos personales. Los compartimos solo en la medida necesaria."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     true,
+     "Proveedores que los tratan por cuenta de Lhopital"
+    ],
+    [
+     false,
+     " (encargados), conforme a nuestras instrucciones:"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Supabase:"
+    ],
+    [
+     false,
+     " base de datos del sitio. Es la misma infraestructura que usa Lhopital Moto, división de la misma empresa y bajo el mismo responsable."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Vercel:"
+    ],
+    [
+     false,
+     " hospedaje del sitio."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Resend:"
+    ],
+    [
+     false,
+     " envío de los correos del sitio, del formulario de contacto y de tus pedidos."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Despacho contable externo,"
+    ],
+    [
+     false,
+     " que recibe tus datos fiscales y emite tu factura (CFDI) en el portal del SAT."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Empresas de paquetería,"
+    ],
+    [
+     false,
+     " para entregar tu pedido."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     true,
+     "Terceros que los reciben"
+    ],
+    [
+     false,
+     " para sus propios fines, en lo necesario:"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Mercado Pago,"
+    ],
+    [
+     false,
+     " que procesa tu pago conforme a su propio aviso de privacidad."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Fabricantes de las marcas que distribuimos,"
+    ],
+    [
+     false,
+     " que pueden estar fuera de México, solo cuando sea necesario para atender una garantía o el soporte técnico de un equipo que adquiriste."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Servicio de Administración Tributaria (SAT),"
+    ],
+    [
+     false,
+     " al que se reporta cada factura emitida."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Google, Microsoft y Meta,"
+    ],
+    [
+     false,
+     " solo si aceptas las cookies de analítica o de publicidad (ver la sección siguiente)."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Autoridades competentes,"
+    ],
+    [
+     false,
+     " cuando la ley lo exija."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Varios de estos proveedores tienen servidores fuera de México, principalmente en Estados Unidos."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Derechos ARCO y revocación del consentimiento"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos (derechos ARCO), revocar tu consentimiento o limitar su uso y divulgación, enviando una solicitud a contacto@lhopital.mx que incluya: tu nombre, un medio para responderte, copia de una identificación oficial (o los documentos que acrediten la representación) y la descripción clara de los datos y del derecho que quieres ejercer. Responderemos dentro de los plazos que establece la Ley. El ejercicio de estos derechos es gratuito."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Si consideras que tu derecho a la protección de datos personales fue vulnerado, puedes acudir ante la Secretaría Anticorrupción y Buen Gobierno, autoridad competente en la materia."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Cookies y herramientas de medición"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Al entrar al sitio te mostramos un aviso para que aceptes o rechaces las cookies que no son indispensables. Mientras no las aceptes, no se activan."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Técnicas (siempre activas):"
+    ],
+    [
+     false,
+     " guardan tu preferencia de cookies, el carrito de compras en tu navegador y una cookie de acceso que te permite consultar tu pedido. Sin ellas la tienda no funciona."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Analítica (solo si las aceptas):"
+    ],
+    [
+     false,
+     " Google Analytics 4 (Google) y Microsoft Clarity (Microsoft) registran cómo usas el sitio, como páginas visitadas, clics, desplazamiento, tipo de dispositivo y ubicación aproximada, para mejorarlo. Clarity puede generar grabaciones de la sesión y mapas de calor; nunca captura lo que escribes en los campos de los formularios."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Publicidad (solo si las aceptas):"
+    ],
+    [
+     false,
+     " el Píxel de Meta registra tus visitas y acciones en el sitio, como agregar al carrito o comprar, para medir y mostrar publicidad. Además, cuando compras, nuestro servidor envía a Meta (Conversions API) tu correo, teléfono y nombre cifrados con hash, una técnica que los convierte en códigos ilegibles, junto con los datos de la compra (productos, monto y número de pedido), para medir los resultados de las campañas."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Vercel Analytics:"
+    ],
+    [
+     false,
+     " mide las visitas de forma agregada; no usa cookies ni te identifica."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Google Search Console:"
+    ],
+    [
+     false,
+     " nos muestra información agregada sobre cómo aparece el sitio en los resultados de búsqueda de Google; no instala cookies en tu navegador ni te identifica."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "También puedes bloquear o borrar las cookies desde la configuración de tu navegador; si bloqueas las técnicas, el carrito y la consulta de pedidos podrían dejar de funcionar."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Conservación de tus datos"
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Pedidos, pagos y facturas:"
+    ],
+    [
+     false,
+     " 5 años a partir de la compra, plazo durante el cual la ley fiscal nos obliga a conservar la contabilidad y su documentación (artículo 30 del Código Fiscal de la Federación)."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Solicitudes de información o cotización sin compra:"
+    ],
+    [
+     false,
+     " 2 años a partir del último contacto."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Google Analytics 4:"
+    ],
+    [
+     false,
+     " hasta 14 meses."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Microsoft Clarity:"
+    ],
+    [
+     false,
+     " las grabaciones de sesión, 30 días, salvo una pequeña muestra y las que marquemos como favoritas, que se conservan hasta 13 meses; los mapas de calor, 13 meses."
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "r": [
+    [
+     true,
+     "Meta:"
+    ],
+    [
+     false,
+     " tus datos de contacto cifrados se eliminan en cuanto termina la comparación; los datos de los eventos, como visitas y compras, se conservan hasta 2 años."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Al vencer estos plazos, los datos se bloquean y después se eliminan de forma segura."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Seguridad"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Aplicamos medidas administrativas, técnicas y físicas para proteger tus datos contra daño, pérdida, alteración o acceso no autorizado. Solo el personal que los necesita para las finalidades descritas tiene acceso a ellos."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Consentimiento"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Al comprar, la casilla de aceptación del checkout confirma que leíste este aviso y que consientes el tratamiento de tus datos para las finalidades primarias. Si nos proporcionas tus datos por otro medio de los descritos después de haber tenido a tu disposición este aviso, también consientes su tratamiento para las finalidades primarias. Las cookies de analítica y de publicidad requieren tu aceptación expresa en el aviso de cookies."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Cambios a este aviso"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Cualquier cambio se publicará en www.lhopital-fr.mx/aviso-de-privacidad con su fecha de actualización."
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Contacto"
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "contacto@lhopital.mx · +52 (55) 9462 1951"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "r": [
+    [
+     false,
+     "Lunes a viernes 11:00–14:00 y 16:00–19:00 · Sábado 11:00–14:00"
+    ]
+   ]
+  }
+ ]
+}

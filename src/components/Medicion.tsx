@@ -8,7 +8,9 @@
  *   event_id); en los cambios de ruta fbevents manda el suyo.
  * - GA mide sus páginas solo.
  * - Al entrar a una línea (rescate, HAZMAT, ventilación, protección
- *   personal): ViewContent en Meta y view_item_list en GA.
+ *   personal, tienda): ViewContent en Meta y view_item_list en GA.
+ * - Al entrar a un producto de la tienda: ViewContent (product) en Meta y
+ *   view_item en GA.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -76,7 +78,14 @@ function Eventos() {
 		const linea = lineaDeRuta(pathname);
 		if (!linea) return;
 		enviarEvento("ViewContent", linea);
-		gaEvento("view_item_list", { item_list_id: linea.id, item_list_name: linea.nombre });
+		if (linea.tipo === "producto") {
+			gaEvento("view_item", {
+				currency: "MXN",
+				items: [{ item_id: linea.id, item_name: linea.nombre, item_category: linea.categoria }],
+			});
+		} else {
+			gaEvento("view_item_list", { item_list_id: linea.id, item_list_name: linea.nombre });
+		}
 	}, [pathname]);
 
 	return null;
