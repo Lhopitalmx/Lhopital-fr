@@ -27,22 +27,23 @@ type Partner = {
 	href?: string;
 };
 
-// El orden de este arreglo es el orden en pantalla.
+// El orden de este arreglo es el orden en pantalla: dos filas de tres en tablet y escritorio.
 const partners: Partner[] = [
 	{ name: "Res-Q-Jack®", logo: "2021_RQJ_Logo-with_tag-light_BG", aspect: 6.9, href: "/rescate" },
 	{ name: "Trelleborg®", logo: "trelleborg", aspect: 2.39, transforms: BLACK_ON_LIGHT, href: "/hazmat" },
 	{ name: "SUPERVAC®", logo: "supervac", aspect: 5.72, href: "/ventilacion" },
 	{ name: "LION®", logo: "LIONLogo_stamp_red_tagline", aspect: 2.35, href: "/proteccion-personal" },
+	{ name: "Sales Botix", logo: "SalesBotix-navy", aspect: 1.49 },
 	{ name: "HexArmor®", logo: "HexArmor_navy", aspect: 4.25, href: "/proteccion-personal" },
 ];
 
 export default function Partners() {
 	return (
-		<section className="py-12 px-4 bg-ivory text-ink">
+		<section className="py-16 px-4 bg-ivory text-ink">
 			<h2 className="text-3xl font-semibold text-center mb-10">
 				Nuestros Socios
 			</h2>
-			<ul className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-10 items-center">
+			<ul className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-x-10 gap-y-12 items-center">
 				{partners.map((partner) => {
 					const logo = (
 						<div className="relative" style={logoBox(partner.aspect)}>
@@ -58,7 +59,7 @@ export default function Partners() {
 					return (
 						<li
 							key={partner.name}
-							className="flex h-20 items-center justify-center last:col-span-2 sm:last:col-span-1"
+							className="flex h-20 items-center justify-center"
 						>
 							{partner.href ? (
 								<Link href={partner.href} className="flex w-full justify-center">
