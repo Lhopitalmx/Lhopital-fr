@@ -33,7 +33,7 @@ const partners: Partner[] = [
 	{ name: "Trelleborg®", logo: "trelleborg", aspect: 2.39, transforms: BLACK_ON_LIGHT, href: "/hazmat" },
 	{ name: "SUPERVAC®", logo: "supervac", aspect: 5.72, href: "/ventilacion" },
 	{ name: "LION®", logo: "LIONLogo_stamp_red_tagline", aspect: 2.35, href: "/proteccion-personal" },
-	{ name: "Sales Botix", logo: "SalesBotix-navy", aspect: 4.5 },
+	{ name: "Sales Botix", logo: "SalesBotix-navy", aspect: 1.49 },
 	{ name: "HexArmor®", logo: "HexArmor_navy", aspect: 4.25, href: "/proteccion-personal" },
 ];
 
